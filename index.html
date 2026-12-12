@@ -12,12 +12,12 @@
         .orb-1 { position: absolute; top: -10%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, transparent 70%); }
         .orb-2 { position: absolute; top: 45%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%); }
         header { border-bottom: 1px solid #1e293b; background-color: rgba(2, 6, 23, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 50; }
-        .nav-container { max-width: 1100px; margin: 0 auto; height: 72px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+        .nav-container { max-width: 1100px; margin: 0 auto; height: 72px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .logo-box { display: flex; align-items: center; gap: 12px; }
         .logo-icon { background: linear-gradient(135deg, #2563eb, #4f46e5); padding: 8px 10px; border-radius: 10px; font-size: 18px; }
         .logo-text { font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
         .logo-sub { font-size: 11px; color: #3b82f6; text-transform: uppercase; font-weight: 700; display: block; letter-spacing: 0.5px; }
-        .tag { font-size: 12px; background: #0f172a; border: 1px solid #1e293b; color: #94a3b8; padding: 6px 14px; border-radius: 20px; }
+        .tag { font-size: 12px; background: #0f172a; border: 1px solid #1e293b; color: #94a3b8; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
         .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 10; }
         .hero { text-align: center; padding: 80px 0 60px 0; }
         .hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 24px; line-height: 1.15; color: #ffffff; }
@@ -30,7 +30,7 @@
         .card-icon { font-size: 28px; margin-bottom: 14px; }
         .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #f8fafc; }
         .card p { font-size: 14px; color: #94a3b8; }
-        .join-section { max-width: 500px; margin: 0 auto 90px auto; background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(2, 6, 23, 0.95) 100%); border: 1px solid #1e293b; border-radius: 24px; padding: 36px 32px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+        .join-section { max-width: 500px; margin: 0 auto 90px auto; background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(2, 6, 23, 0.95) 100%); border: 1px solid #1e293b; border-radius: 24px; padding: 36px 28px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
         .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #60a5fa; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
         .join-section h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
         .join-section p { font-size: 14px; color: #94a3b8; margin-bottom: 24px; }
@@ -40,10 +40,14 @@
         button.submit-btn { width: 100%; padding: 15px; border-radius: 12px; border: none; background: #ffffff; color: #020617; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; margin-top: 6px; }
         button.submit-btn:hover { background: #e2e8f0; transform: translateY(-1px); }
         button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        #form-status { margin-top: 16px; font-size: 14px; font-weight: 600; display: none; padding: 12px; border-radius: 10px; }
-        .status-success { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        #form-status { margin-top: 20px; font-size: 14px; font-weight: 600; display: none; padding: 18px; border-radius: 14px; }
+        .status-success { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
         .status-error { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .wa-links { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+        .wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 16px; border-radius: 12px; background-color: #10b981; color: #020617; font-weight: 700; font-size: 14px; text-decoration: none; transition: 0.2s; }
+        .wa-btn:hover { background-color: #34d399; transform: translateY(-1px); }
         footer { border-top: 1px solid #1e293b; padding: 28px 24px; text-align: center; font-size: 13px; color: #64748b; position: relative; z-index: 10; }
+        @media (max-width: 480px) { .tag { display: none; } .hero { padding: 56px 0 44px 0; } }
     </style>
 </head>
 <body>
@@ -122,18 +126,18 @@
                     body: data,
                     headers: { 'Accept': 'application/json' }
                 });
-                if (response.ok) {
-                    statusDiv.textContent = "🎉 Welcome to AI Whisperers Tunisia! You're on the list.";
+            if (response.ok) {
+                    statusDiv.innerHTML = `<div>🎉 Welcome to AI Whisperers Tunisia! You're on the list.</div> <div class="wa-links"> <a href="https://chat.whatsapp.com/GVkgclm6nXiJqYc6NtcnR5" target="_blank" rel="noopener noreferrer" class="wa-btn">💬 Join The AI Whisperer Club</a> <a href="https://chat.whatsapp.com/KYHQdrxSVAtBjJBtVrEkSp" target="_blank" rel="noopener noreferrer" class="wa-btn">💻 Join AI Whisperers Coding</a> </div>`;
                     statusDiv.className = "status-success";
-                    statusDiv.style.display = "block";
-                    form.reset();
-                } else {
-                    throw new Error("Submission failed");
-                }
-            } catch (error) {
-                statusDiv.textContent = "Oops! Something went wrong. Please try again.";
-                statusDiv.className = "status-error";
-                statusDiv.style.display = "block";
+statusDiv.style.display = "block";
+form.reset();
+} else {
+throw new Error("Submission failed");
+}
+} catch (error) {
+statusDiv.textContent = "Oops! Something went wrong. Please try again.";
+statusDiv.className = "status-error";
+statusDiv.style.display = "block";
 } finally {
 submitBtn.disabled = false;
 submitBtn.textContent = "Join the Waiting List";
