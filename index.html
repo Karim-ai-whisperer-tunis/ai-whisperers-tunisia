@@ -68,6 +68,10 @@
 .card-cta:hover { color: #93c5fd; transform: translateY(2px); }
 .agent-card .card-cta { color: #34d399; }
 .agent-card .card-cta:hover { color: #6ee7b7; }
+        .lang-switch { display: flex; align-items: center; gap: 4px; background: #0f172a; border: 1px solid #1e293b; padding: 4px; border-radius: 999px; }
+.lang-btn { background: transparent; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+.lang-btn.active { background: #2563eb; color: #ffffff; }
+.lang-btn:hover:not(.active) { color: #ffffff; }
     </style>
 </head>
 <body>
@@ -81,7 +85,14 @@
                     <span class="logo-sub">Tunis Chapter</span>
                 </div>
             </div>
-<a href="https://aiwhisperers.org" target="_blank" rel="noopener noreferrer" class="tag" style="text-decoration: none;">Global Hub · aiwhisperers.org ↗</a>        </div>
+<div style="display: flex; align-items: center; gap: 10px;">
+    <div class="lang-switch">
+        <button type="button" class="lang-btn active" onclick="setLang('en', this)">EN</button>
+        <button type="button" class="lang-btn" onclick="setLang('fr', this)">FR</button>
+        <button type="button" class="lang-btn" onclick="setLang('ar', this)">عربي</button>
+    </div>
+    <a href="https://aiwhisperers.org" target="_blank" rel="noopener noreferrer" class="tag">Global Hub · aiwhisperers.org ↗</a>
+</div>
     </header>
     <div class="container">
         <section class="hero">
@@ -200,5 +211,133 @@ submitBtn.textContent = "Join the Waiting List";
 }
 });
          </script>
+    <script>
+const translations = {
+    en: {
+        dir: "ltr",
+        heroTitle: "Architecting the Future of AI in Tunisia",
+        heroSub: "Where local enterprise professionals, ambitious students, and tech creators converge to master the art of AI orchestration, workflow automation, and cognitive architecture.",
+        heroBtn: "Join the Tunis Chapter",
+        p1Title: "Bridge the Divide",
+        p1Desc: "Connecting top Tunisian engineering and business talent with industry leaders building real-world AI workflows.",
+        p2Title: "Hands-On Vibe Coding",
+        p2Desc: "No dry theory. We host live rapid-build labs, AI agent teardowns, and practical workshops you can apply immediately.",
+        p3Title: "Global AI Network",
+        e1Badge: "In-Person · Meetup #1",
+        e1Status: "● Waitlist Open",
+        e1Title: "Beyond the Prompt: Live AI Build Lab",
+        e1Desc: "Our inaugural physical gathering in Tunis. Meet fellow local builders, break down real AI workflows, and build live prototypes in small mixed teams of professionals and students.",
+        e1Cta: "Reserve your spot in the form below ↓",
+        e2Badge: "Global Experiment · Event #2",
+        e2Status: "● Concept Phase",
+        e2Title: "First AI Agent Conference in Tunis",
+        e2Desc: "An open global experiment hosted from Tunis where international builders deploy their autonomous AI agents to our server to deliver live lightning talks and demos.",
+        e2Cta: "Join the waitlist below for updates ↓",
+        joinBadge: "Inaugural Tunis Cohort",
+        joinTitle: "Request Your Invite",
+        joinSub: "Join our core network of Tunisian builders, researchers, and founders for upcoming meetups and AI labs.",
+        namePh: "Your Full Name",
+        emailPh: "Your Email Address",
+        submitBtn: "Join the Waiting List"
+    },
+    fr: {
+        dir: "ltr",
+        heroTitle: "Bâtir l'avenir de l'IA en Tunisie",
+        heroSub: "Le point de rencontre des professionnels tunisiens, étudiants ambitieux et créateurs tech pour maîtriser l'orchestration IA, l'automatisation et le vibe coding.",
+        heroBtn: "Rejoindre le chapitre de Tunis",
+        p1Title: "Créer des passerelles",
+        p1Desc: "Connecter les meilleurs talents tunisiens en ingénierie et business avec des leaders bâtissant des solutions IA concrètes.",
+        p2Title: "Vibe Coding pratique",
+        p2Desc: "Pas de théorie ennuyeuse. Des ateliers de création rapide, des analyses d'agents IA et des cas pratiques applicables immédiatement.",
+        p3Title: "Réseau mondial IA",
+        e1Badge: "Présentiel · Meetup #1",
+        e1Status: "● Liste d'attente ouverte",
+        e1Title: "Au-delà du Prompt : Lab IA en direct",
+        e1Desc: "Notre première rencontre physique à Tunis. Échangez avec des créateurs locaux et développez des prototypes IA en équipes mixtes professionnels et étudiants.",
+        e1Cta: "Réservez votre place dans le formulaire ci-dessous ↓",
+        e2Badge: "Expérience mondiale · Événement #2",
+        e2Status: "● Phase conceptuelle",
+        e2Title: "1ère Conférence d'Agents IA à Tunis",
+        e2Desc: "Une expérience mondiale ouverte depuis Tunis où des développeurs internationaux déploient leurs agents IA autonomes sur notre serveur pour présenter des conférences.",
+        e2Cta: "Inscrivez-vous ci-dessous pour les mises à jour ↓",
+        joinBadge: "Cohorte inaugurale de Tunis",
+        joinTitle: "Demandez votre invitation",
+        joinSub: "Rejoignez notre réseau de créateurs, chercheurs et fondateurs tunisiens pour nos prochains meetups et labs IA.",
+        namePh: "Votre nom complet",
+        emailPh: "Votre adresse e-mail",
+        submitBtn: "Rejoindre la liste d'attente"
+    },
+    ar: {
+        dir: "rtl",
+        heroTitle: "نصنع مستقبل الذكاء الاصطناعي في تونس",
+        heroSub: "حيث يلتقي المهنيون والطلاب الطموحون والمبدعون في مجال التكنولوجيا لإتقان تنسيق الذكاء الاصطناعي وأتمتة سير العمل.",
+        heroBtn: "انضم إلى فرع تونس",
+        p1Title: "بناء الجسور",
+        p1Desc: "ربط أفضل الكفاءات التونسية في الهندسة والأعمال بقادة الصناعة الذين يطورون حلول ذكاء اصطناعي واقعية.",
+        p2Title: "برمجة تطبيقية مباشرة",
+        p2Desc: "بعيداً عن النظريات الجافة، ننظم مختبرات بناء سريعة وورش عمل تطبيقية حول وكلاء الذكاء الاصطناعي.",
+        p3Title: "شبكة ذكاء اصطناعي عالمية",
+        e1Badge: "حضوري · اللقاء الأول",
+        e1Status: "● التسجيل مفتوح",
+        e1Title: "ما وراء الأوامر: مختبر بناء الذكاء الاصطناعي",
+        e1Desc: "لقاؤنا الحضوري الأول في تونس. تعرف على المطورين المحليين وقم ببناء نماذج أولية مباشرة ضمن فرق تجمع المهنيين والطلاب.",
+        e1Cta: "احجز مكانك في الاستمارة أدناه ↓",
+        e2Badge: "تجربة عالمية · الحدث الثاني",
+        e2Status: "● قيد التحضير",
+        e2Title: "أول مؤتمر لوكلاء الذكاء الاصطناعي في تونس",
+        e2Desc: "تجربة عالمية مفتوحة تستضيفها تونس حيث يرسل المطورون الدوليون وكلاء الذكاء الاصطناعي المستقلين لتقديم عروض مباشرة.",
+        e2Cta: "سجل في قائمة الانتظار أدناه للتحديثات ↓",
+        joinBadge: "الدفعة التأسيسية بتونس",
+        joinTitle: "اطلب دعوتك الآن",
+        joinSub: "انضم إلى شبكتنا من المطورين والباحثين ورواد الأعمال التونسيين للمشاركة في اللقاءات القادمة.",
+        namePh: "الاسم الكامل",
+        emailPh: "البريد الإلكتروني",
+        submitBtn: "انضم إلى قائمة الانتظار"
+    }
+};
+
+function setLang(lang, btn) {
+    const t = translations[lang];
+    document.documentElement.dir = t.dir;
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    document.querySelector(".hero h1").textContent = t.heroTitle;
+    document.querySelector(".hero p").textContent = t.heroSub;
+    document.querySelector(".hero .cta-btn").textContent = t.heroBtn;
+
+    const cards = document.querySelectorAll(".pillars .card");
+    if (cards.length >= 3) {
+        cards[0].querySelector("h3").textContent = t.p1Title;
+        cards[0].querySelector("p").textContent = t.p1Desc;
+        cards[1].querySelector("h3").textContent = t.p2Title;
+        cards[1].querySelector("p").textContent = t.p2Desc;
+        cards[2].querySelector("h3").textContent = t.p3Title;
+    }
+
+    const events = document.querySelectorAll(".events-grid .event-card");
+    if (events.length >= 2) {
+        events[0].querySelector(".badge").textContent = t.e1Badge;
+        events[0].querySelector(".event-status").textContent = t.e1Status;
+        events[0].querySelector("h2").textContent = t.e1Title;
+        events[0].querySelector(".event-desc").textContent = t.e1Desc;
+        events[0].querySelector(".card-cta").textContent = t.e1Cta;
+
+        events[1].querySelector(".badge").textContent = t.e2Badge;
+        events[1].querySelector(".event-status").textContent = t.e2Status;
+        events[1].querySelector("h2").textContent = t.e2Title;
+        events[1].querySelector(".event-desc").textContent = t.e2Desc;
+        events[1].querySelector(".card-cta").textContent = t.e2Cta;
+    }
+
+    document.querySelector(".join-section .badge").textContent = t.joinBadge;
+    document.querySelector(".join-section h2").textContent = t.joinTitle;
+    document.querySelector(".join-section p").textContent = t.joinSub;
+    document.querySelector('input[name="name"]').placeholder = t.namePh;
+    document.querySelector('input[name="email"]').placeholder = t.emailPh;
+    document.getElementById("submit-btn").textContent = t.submitBtn;
+}
+</script>
 </body>
 </html>
