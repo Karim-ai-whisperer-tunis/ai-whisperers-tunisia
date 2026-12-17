@@ -337,6 +337,17 @@ function setLang(lang, btn) {
     document.querySelector('input[name="name"]').placeholder = t.namePh;
     document.querySelector('input[name="email"]').placeholder = t.emailPh;
     document.getElementById("submit-btn").textContent = t.submitBtn;
+    const roleOptions = {
+        en: ["Select your primary field...", "Software / AI Engineering", "Business / Management / Finance", "Agritech / Industry", "Student / Researcher", "Other"],
+        fr: ["Sélectionnez votre domaine...", "Ingénierie Logicielle / IA", "Business / Management / Finance", "Agritech / Industrie", "Étudiant / Chercheur", "Autre"],
+        ar: ["اختر مجال عملك الرئيسي...", "هندسة البرمجيات والذكاء الاصطناعي", "الأعمال والإدارة والمالية", "التكنولوجيا الزراعية والصناعة", "طالب / باحث", "أخرى"]
+    };
+    const selectEl = document.querySelector('select[name="role"]');
+    if (selectEl && roleOptions[lang]) {
+        Array.from(selectEl.options).forEach((opt, i) => {
+            if (roleOptions[lang][i]) opt.textContent = roleOptions[lang][i];
+        });
+    }
 }
 </script>
 </body>
