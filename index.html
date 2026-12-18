@@ -354,6 +354,22 @@ function setLang(lang, btn) {
             if (roleOptions[lang][i]) opt.textContent = roleOptions[lang][i];
         });
     }
+      const metaLabels = {
+        en: ["Location", "Tunis (Venue TBA)", "Format", "In-Person · Free", "Location", "Tunis Server + Online", "Format", "Agent-Led Talks"],
+        fr: ["Lieu", "Tunis (Lieu à confirmer)", "Format", "Présentiel · Gratuit", "Lieu", "Serveur Tunis + En ligne", "Format", "Conférences par Agents IA"],
+        ar: ["المكان", "تونس (سيُحدد لاحقاً)", "الصيغة", "حضوري · مجاني", "المكان", "خادم تونس + عبر الإنترنت", "الصيغة", "عروض يقدمها وكلاء الذكاء الاصطناعي"]
+    };
+    const metaItems = document.querySelectorAll(".event-meta .meta-item");
+    if (metaItems.length >= 4 && metaLabels[lang]) {
+        metaItems[0].querySelector("span").textContent = metaLabels[lang][0];
+        metaItems[0].querySelector("strong").textContent = metaLabels[lang][1];
+        metaItems[1].querySelector("span").textContent = metaLabels[lang][2];
+        metaItems[1].querySelector("strong").textContent = metaLabels[lang][3];
+        metaItems[2].querySelector("span").textContent = metaLabels[lang][4];
+        metaItems[2].querySelector("strong").textContent = metaLabels[lang][5];
+        metaItems[3].querySelector("span").textContent = metaLabels[lang][6];
+        metaItems[3].querySelector("strong").textContent = metaLabels[lang][7];
+    }
 }
 </script>
 </body>
