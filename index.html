@@ -78,32 +78,16 @@
 .lang-btn { background: transparent; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
 .lang-btn.active { background: #2563eb; color: #ffffff; }
 .lang-btn:hover:not(.active) { color: #ffffff; }
-        <section id="faq" class="faq-section">
-    <div class="faq-header">
-        <span class="badge">FAQ</span>
-        <h2 id="faq-heading">Frequently Asked Questions</h2>
-    </div>
-    <details class="faq-item" open>
-        <summary class="faq-q">What is AI Whisperers Tunisia?</summary>
-        <p class="faq-a">The official Tunisian chapter of AI Whisperers, connecting local builders, professionals, and researchers with Stewart Alsop III’s global AI network.</p>
-    </details>
-    <details class="faq-item">
-        <summary class="faq-q">Do I need coding experience to join?</summary>
-        <p class="faq-a">No. Our community is open to complete beginners, business leaders, researchers, and experienced engineers learning practical AI workflows and vibe coding.</p>
-    </details>
-    <details class="faq-item">
-        <summary class="faq-q">Are events only in-person, or online too?</summary>
-        <p class="faq-a">Both! Alongside our physical meetups and build labs in Tunis, we host online sessions, live demos, and virtual talks so anyone across Tunisia can participate.</p>
-    </details>
-    <details class="faq-item">
-        <summary class="faq-q">Do you welcome students and university clubs?</summary>
-        <p class="faq-a">Yes, 100%. We actively welcome ambitious students and are open to co-hosting workshops, hackathons, and AI labs with university clubs across Tunisia.</p>
-    </details>
-    <details class="faq-item">
-        <summary class="faq-q">Are the meetups free and how do I join?</summary>
-        <p class="faq-a">Yes, our inaugural meetups and labs are free to attend. Fill out the waitlist form above to get instant access to our WhatsApp groups and event invites.</p>
-    </details>
-</section>
+.faq-section { max-width: 720px; margin: 0 auto 90px auto; text-align: left; }
+.faq-header { text-align: center; margin-bottom: 28px; }
+.faq-header h2 { font-size: 26px; font-weight: 800; color: #ffffff; }
+.faq-item { background: rgba(15, 23, 42, 0.7); border: 1px solid #1e293b; border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: 0.2s; }
+.faq-item:hover { border-color: #3b82f6; }
+.faq-item summary { padding: 18px 22px; font-weight: 700; font-size: 15px; color: #f8fafc; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 20px; color: #3b82f6; font-weight: 400; transition: 0.2s; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 22px 18px 22px; font-size: 14px; color: #94a3b8; line-height: 1.6; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 12px; }
     </style>
 </head>
 <body>
@@ -206,6 +190,7 @@
             </form>
             <div id="form-status"></div>
         </section>
+             <section id="faq" class="faq-section">     <div class="faq-header">         <span class="badge">FAQ</span>         <h2 id="faq-heading">Frequently Asked Questions</h2>     </div>     <details class="faq-item" open>         <summary class="faq-q">What is AI Whisperers Tunisia?</summary>         <p class="faq-a">The official Tunisian chapter of AI Whisperers, connecting local builders, professionals, and researchers with Stewart Alsop III’s global AI network.</p>     </details>     <details class="faq-item">         <summary class="faq-q">Do I need coding experience to join?</summary>         <p class="faq-a">No. Our community is open to complete beginners, business leaders, researchers, and experienced engineers learning practical AI workflows and vibe coding.</p>     </details>     <details class="faq-item">         <summary class="faq-q">Are events only in-person, or online too?</summary>         <p class="faq-a">Both! Alongside our physical meetups and build labs in Tunis, we host online sessions, live demos, and virtual talks so anyone across Tunisia can participate.</p>     </details>     <details class="faq-item">         <summary class="faq-q">Do you welcome students and university clubs?</summary>         <p class="faq-a">Yes, 100%. We actively welcome ambitious students and are open to co-hosting workshops, hackathons, and AI labs with university clubs across Tunisia.</p>     </details>     <details class="faq-item">         <summary class="faq-q">Are the meetups free and how do I join?</summary>         <p class="faq-a">Yes, our inaugural meetups and labs are free to attend. Fill out the waitlist form above to get instant access to our WhatsApp groups and event invites.</p>     </details> </section> 
     </div>
     <footer>
 © 2026 AI Whisperers Tunisia · Official chapter of <a href="https://aiwhisperers.org" target="_blank" rel="noopener noreferrer" ="color: #60a5fa; text-decoration: none;">AI Whisperers Global</a>.    </footer>
