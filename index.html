@@ -96,6 +96,11 @@ html[dir="rtl"] .brief-section { border-left: 1px solid #1e293b; border-right: 4
 .brief-point { background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 18px; }
 .brief-point strong { display: block; font-size: 14px; color: #60a5fa; margin-bottom: 6px; }
 .brief-point span { font-size: 13px; color: #94a3b8; line-height: 1.55; display: block; }
+    .brief-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.region-tabs { display: flex; gap: 6px; background: rgba(2, 6, 23, 0.7); border: 1px solid #1e293b; padding: 4px; border-radius: 999px; }
+.region-btn { background: transparent; border: none; color: #94a3b8; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+.region-btn.active { background: #2563eb; color: #ffffff; }
+.region-btn:hover:not(.active) { color: #ffffff; }
     </style>
 </head>
 <body>
@@ -179,8 +184,15 @@ html[dir="rtl"] .brief-section { border-left: 1px solid #1e293b; border-right: 4
         </div>
     </div>
 </section>
-        <section id="brief" class="brief-section">
-    <span class="badge" id="brief-badge">Ecosystem Brief · 2026</span>
+      <section id="brief" class="brief-section">
+    <div class="brief-top">
+        <span class="badge" id="brief-badge" style="margin-bottom: 0;">Ecosystem Brief · 2026</span>
+        <div class="region-tabs">
+            <button type="button" class="region-btn active" id="tab-tn" onclick="setRegion('tn')">🇹🇳 Tunisia</button>
+            <button type="button" class="region-btn" id="tab-ma" onclick="setRegion('ma')">🌍 Maghreb</button>
+            <button type="button" class="region-btn" id="tab-af" onclick="setRegion('af')">🚀 Africa</button>
+        </div>
+    </div>
     <h2 id="brief-title">The State of Applied AI in Tunisia</h2>
     <p class="brief-lead" id="brief-lead">Tunisia produces world-class engineers and domain experts, yet a gap remains between basic chat prompting and production AI systems. AI Whisperers Tunisia exists to close that gap—turning individual curiosity into deployable workflows across agritech, industry, finance, and research.</p>
     <div class="brief-points">
@@ -450,50 +462,139 @@ function setLang(lang, btn) {
             if (faqAs[i]) faqAs[i].textContent = pair[1];
         });
     }
-const briefData = {
-        en: {
-            badge: "Ecosystem Brief · 2026",
+currentLang = lang;
+    renderBrief();
+}
+
+let currentLang = "en";
+let currentRegion = "tn";
+
+const regionData = {
+    en: {
+        tabs: ["🇹🇳 Tunisia", "🌍 Maghreb", "🚀 Africa"],
+        tn: {
+            badge: "Tunis Launchpad · 2026",
             title: "The State of Applied AI in Tunisia",
-            lead: "Tunisia produces world-class engineers and domain experts, yet a gap remains between basic chat prompting and production AI systems. AI Whisperers Tunisia exists to close that gap—turning individual curiosity into deployable workflows across agritech, industry, finance, and research.",
+            lead: "Tunisia produces world-class engineers and domain experts, yet a gap remains between basic chat prompting and production AI systems. AI Whisperers Tunisia exists to close that gap—turning curiosity into deployable workflows across agritech, industry, finance, and research.",
             points: [
                 ["01 · Beyond Chat", "Moving teams from one-off prompts to reliable AI agents, automated pipelines, and real software."],
-                ["02 · Cross-Domain Talent", "Pairing developers with agronomists, managers, and researchers who understand real local problems."],
+                ["02 · Cross-Domain Talent", "Pairing developers with agronomists, managers, and researchers who understand local challenges."],
                 ["03 · Global Standards", "Bringing Silicon Valley vibe-coding practices directly to Tunis so local builders compete globally."]
             ]
         },
-        fr: {
-            badge: "Note d'analyse · 2026",
+        ma: {
+            badge: "Regional Vision · Maghreb",
+            title: "Building a Unified Maghreb AI Bridge",
+            lead: "Across Tunisia, Morocco, and Algeria, thousands of francophone and arabophone builders share the same ambition. Starting from Tunis, our chapter acts as a regional catalyst—connecting Maghreb talent through shared online build labs, bilingual resources, and cross-border AI challenges.",
+            points: [
+                ["01 · Shared Languages", "Leveraging French, Arabic, and English to unite builders from Tunis to Casablanca and Algiers."],
+                ["02 · Cross-Border Labs", "Hosting virtual vibe-coding sprints where Maghreb teams co-build open-source AI tools."],
+                ["03 · Regional Scale", "Creating a unified North African node plugged directly into Stewart Alsop III’s global network."]
+            ]
+        },
+        af: {
+            badge: "Continental Horizon · Africa",
+            title: "Plugging North Africa into the African AI Wave",
+            lead: "Africa holds the world’s fastest-growing young tech workforce. Our long-term mission connects North African innovation with Sub-Saharan tech hubs—championing practical, low-cost AI agents built for emerging-market realities in agriculture, healthcare, and education.",
+            points: [
+                ["01 · Frugal Innovation", "Building high-impact AI workflows optimized for real-world constraints and high ROI."],
+                ["02 · Pan-African Links", "Collaborating with builders across the continent on multi-agent systems and open knowledge."],
+                ["03 · Global Voice", "Ensuring African builders are active creators—not just consumers—of the AI agent era."]
+            ]
+        }
+    },
+    fr: {
+        tabs: ["🇹🇳 Tunisie", "🌍 Maghreb", "🚀 Afrique"],
+        tn: {
+            badge: "Tremplin Tunis · 2026",
             title: "État de l'IA appliquée en Tunisie",
             lead: "La Tunisie forme d'excellents ingénieurs et experts métiers, mais un fossé persiste entre l'usage basique du chat et les systèmes IA en production. AI Whisperers Tunisia comble ce fossé en transformant la curiosité en workflows concrets pour l'agritech, l'industrie, la finance et la recherche.",
             points: [
                 ["01 · Au-delà du Chat", "Passer de simples requêtes à des agents IA fiables, des flux automatisés et de vrais logiciels."],
-                ["02 · Synergie des Talents", "Réunir développeurs, agronomes, managers et chercheurs autour de problématiques locales concrètes."],
+                ["02 · Synergie des Talents", "Réunir développeurs, agronomes, managers et chercheurs autour de défis locaux concrets."],
                 ["03 · Standards Mondiaux", "Intégrer les méthodes de vibe-coding de la Silicon Valley à Tunis pour rayonner à l'international."]
             ]
         },
-        ar: {
-            badge: "رؤية استراتيجية · 2026",
-            title: "واقع الذكاء الاصطناعي التطبيقي في تونس",
-            lead: "تزخر تونس بكفاءات هندسية وخبراء في مختلف القطاعات، لكن لا تزال هناك فجوة بين الاستخدام البسيط للمحادثة وبناء أنظمة ذكاء اصطناعي إنتاجية. يهدف مجتمع AI Whisperers تونس إلى سد هذه الفجوة وتحويل الشغف إلى حلول عملية في التكنولوجيا الزراعية والصناعة والمالية والبحث العلمي.",
+        ma: {
+            badge: "Vision Régionale · Maghreb",
+            title: "Construire un pont IA unifié au Maghreb",
+            lead: "De la Tunisie au Maroc en passant par l'Algérie, des milliers de créateurs francophones et arabophones partagent la même ambition. Depuis Tunis, notre chapitre agit comme un catalyseur régional via des labs en ligne communs et des défis transfrontaliers.",
             points: [
-                ["01 · ما بعد المحادثة", "الانتقال من الأوامر الفردية إلى وكلاء ذكاء اصطناعي موثوقين وأنظمة عمل مؤتمتة وبرمجيات حقيقية."],
+                ["01 · Langues Partagées", "Utiliser le français, l'arabe et l'anglais pour unir les talents de Tunis à Casablanca et Alger."],
+                ["02 · Labs Transfrontaliers", "Organiser des sprints de vibe-coding où des équipes maghrébines co-créent des outils IA."],
+                ["03 · Échelle Régionale", "Bâtir un pôle nord-africain connecté directement au réseau mondial de Stewart Alsop III."]
+            ]
+        },
+        af: {
+            badge: "Horizon Continental · Afrique",
+            title: "Connecter l'Afrique du Nord à la vague IA africaine",
+            lead: "L'Afrique possède la jeunesse tech la plus dynamique au monde. Notre vision à long terme relie l'innovation nord-africaine aux hubs subsahariens autour d'agents IA pratiques et accessibles pour l'agriculture, la santé et l'éducation.",
+            points: [
+                ["01 · Innovation Agile", "Concevoir des workflows IA à fort impact adaptés aux réalités économiques du continent."],
+                ["02 · Liens Panafricains", "Collaborer avec les créateurs de toute l'Afrique sur les systèmes multi-agents."],
+                ["03 · Voix Mondiale", "Faire des talents africains des créateurs majeurs de l'ère des agents IA."]
+            ]
+        }
+    },
+    ar: {
+        tabs: ["🇹🇳 تونس", "🌍 المغرب العربي", "🚀 أفريقيا"],
+        tn: {
+            badge: "نقطة الانطلاق · تونس 2026",
+            title: "واقع الذكاء الاصطناعي التطبيقي في تونس",
+            lead: "تزخر تونس بكفاءات هندسية وخبراء في مختلف القطاعات، لكن لا تزال هناك فجوة بين الاستخدام البسيط للمحادثة وبناء أنظمة ذكاء اصطناعي إنتاجية. يهدف مجتمع AI Whisperers تونس إلى سد هذه الفجوة وتحويل الشغف إلى حلول عملية في التكنولوجيا الزراعية والصناعة والمالية.",
+            points: [
+                ["01 · ما بعد المحادثة", "الانتقال من الأوامر الفردية إلى وكلاء ذكاء اصطناعي موثوقين وأنظمة عمل مؤتمتة."],
                 ["02 · تكامل الخبرات", "ربط المطورين بالمهندسين الزراعيين والمديرين والباحثين لحل تحديات محلية واقعية."],
                 ["03 · معايير عالمية", "نقل أحدث ممارسات البرمجة بالذكاء الاصطناعي من وادي السيليكون إلى تونس للمنافسة عالمياً."]
             ]
+        },
+        ma: {
+            badge: "رؤية إقليمية · المغرب العربي",
+            title: "بناء جسر موحد للذكاء الاصطناعي في المغرب العربي",
+            lead: "في تونس والمغرب والجزائر، يتشارك آلاف المطورين الناطقين بالعربية والفرنسية نفس الطموح. انطلاقاً من تونس، يعمل فرعنا كمحفز إقليمي لربط الكفاءات المغاربية عبر مختبرات بناء مشتركة وتحديات تقنية عابرة للحدود.",
+            points: [
+                ["01 · لغات مشتركة", "توظيف العربية والفرنسية والإنجليزية لتوحيد المبدعين من تونس إلى الدار البيضاء والجزائر."],
+                ["02 · مختبرات عابرة للحدود", "تنظيم سباقات برمجة افتراضية لبناء أدوات ذكاء اصطناعي مفتوحة المصدر بشكل مشترك."],
+                ["03 · توسع إقليمي", "تأسيس قطب شمال أفريقي مرتبط مباشرة بشبكة ستيوارت ألسوب الثالث العالمية."]
+            ]
+        },
+        af: {
+            badge: "أفق قاري · أفريقيا",
+            title: "ربط شمال أفريقيا بموجة الذكاء الاصطناعي الأفريقية",
+            lead: "تمتلك أفريقيا أسرع قوة عاملة شابة نمواً في مجال التكنولوجيا عالمياً. تهدف رؤيتنا بعيدة المدى إلى ربط الابتكار في شمال أفريقيا بمراكز التكنولوجيا في القارة لتطوير وكلاء ذكاء اصطناعي عمليين ومنخفضي التكلفة لخدمة الزراعة والصحة والتعليم.",
+            points: [
+                ["01 · ابتكار عملي", "بناء تدفقات ذكاء اصطناعي عالية التأثير مصممة لتلبية احتياجات الأسواق الناشئة."],
+                ["02 · روابط أفريقية", "التعاون مع المطورين في أنحاء القارة لتبادل الخبرات وبناء أنظمة متعددة الوكلاء."],
+                ["03 · صوت عالمي", "تمكين المبدعين الأفارقة ليكونوا صناعاً فاعلين في عصر وكلاء الذكاء الاصطناعي."]
+            ]
         }
-    };
-    const bBadge = document.getElementById("brief-badge");
-    if (bBadge && briefData[lang]) {
-        bBadge.textContent = briefData[lang].badge;
-        document.getElementById("brief-title").textContent = briefData[lang].title;
-        document.getElementById("brief-lead").textContent = briefData[lang].lead;
-        const bpTs = document.querySelectorAll(".bp-t");
-        const bpDs = document.querySelectorAll(".bp-d");
-        briefData[lang].points.forEach((p, i) => {
-            if (bpTs[i]) bpTs[i].textContent = p[0];
-            if (bpDs[i]) bpDs[i].textContent = p[1];
-        });
     }
+};
+
+function setRegion(reg) {
+    currentRegion = reg;
+    document.querySelectorAll(".region-btn").forEach(b => b.classList.remove("active"));
+    const activeBtn = document.getElementById("tab-" + reg);
+    if (activeBtn) activeBtn.classList.add("active");
+    renderBrief();
+}
+
+function renderBrief() {
+    const langSet = regionData[currentLang] || regionData.en;
+    const data = langSet[currentRegion];
+    if (!data) return;
+    document.getElementById("tab-tn").textContent = langSet.tabs[0];
+    document.getElementById("tab-ma").textContent = langSet.tabs[1];
+    document.getElementById("tab-af").textContent = langSet.tabs[2];
+    document.getElementById("brief-badge").textContent = data.badge;
+    document.getElementById("brief-title").textContent = data.title;
+    document.getElementById("brief-lead").textContent = data.lead;
+    const bpTs = document.querySelectorAll(".bp-t");
+    const bpDs = document.querySelectorAll(".bp-d");
+    data.points.forEach((p, i) => {
+        if (bpTs[i]) bpTs[i].textContent = p[0];
+        if (bpDs[i]) bpDs[i].textContent = p[1];
+    });
 }
 </script>
 </body>
