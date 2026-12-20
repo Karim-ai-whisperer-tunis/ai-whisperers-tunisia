@@ -10,7 +10,7 @@
     <meta property="og:description" content="Architecting the Future of AI in Tunisia. Join our waitlist for upcoming live AI build labs and meetups in Tunis.">
     <meta property="og:url" content="https://vercel.app">
     <meta property="og:type" content="website">
-    <style>
+    <>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
         body { background-color: #020617; color: #f8fafc; min-height: 100vh; overflow-x: hidden; position: relative; line-height: 1.6; }
@@ -78,6 +78,32 @@
 .lang-btn { background: transparent; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
 .lang-btn.active { background: #2563eb; color: #ffffff; }
 .lang-btn:hover:not(.active) { color: #ffffff; }
+        <section id="faq" class="faq-section">
+    <div class="faq-header">
+        <span class="badge">FAQ</span>
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+    </div>
+    <details class="faq-item" open>
+        <summary class="faq-q">What is AI Whisperers Tunisia?</summary>
+        <p class="faq-a">The official Tunisian chapter of AI Whisperers, connecting local builders, professionals, and researchers with Stewart Alsop III’s global AI network.</p>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">Do I need coding experience to join?</summary>
+        <p class="faq-a">No. Our community is open to complete beginners, business leaders, researchers, and experienced engineers learning practical AI workflows and vibe coding.</p>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">Are events only in-person, or online too?</summary>
+        <p class="faq-a">Both! Alongside our physical meetups and build labs in Tunis, we host online sessions, live demos, and virtual talks so anyone across Tunisia can participate.</p>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">Do you welcome students and university clubs?</summary>
+        <p class="faq-a">Yes, 100%. We actively welcome ambitious students and are open to co-hosting workshops, hackathons, and AI labs with university clubs across Tunisia.</p>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">Are the meetups free and how do I join?</summary>
+        <p class="faq-a">Yes, our inaugural meetups and labs are free to attend. Fill out the waitlist form above to get instant access to our WhatsApp groups and event invites.</p>
+    </details>
+</section>
     </style>
 </head>
 <body>
@@ -182,7 +208,7 @@
         </section>
     </div>
     <footer>
-© 2026 AI Whisperers Tunisia · Official chapter of <a href="https://aiwhisperers.org" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: none;">AI Whisperers Global</a>.    </footer>
+© 2026 AI Whisperers Tunisia · Official chapter of <a href="https://aiwhisperers.org" target="_blank" rel="noopener noreferrer" ="color: #60a5fa; text-decoration: none;">AI Whisperers Global</a>.    </footer>
     <script>
         const form = document.getElementById("whisperer-form");
         const statusDiv = document.getElementById("form-status");
@@ -191,7 +217,7 @@
             event.preventDefault();
             submitBtn.disabled = true;
             submitBtn.textContent = "Sending...";
-            statusDiv.style.display = "none";
+            statusDiv..display = "none";
             const data = new FormData(event.target);
             try {
                 const response = await fetch(event.target.action, {
@@ -202,7 +228,7 @@
             if (response.ok) {
                     statusDiv.innerHTML = `<div>🎉 Welcome to AI Whisperers Tunisia! You're on the list.</div> <div class="wa-links"> <a href="https://chat.whatsapp.com/GVkgclm6nXiJqYc6NtcnR5" target="_blank" rel="noopener noreferrer" class="wa-btn">💬 Join The AI Whisperer Club</a> <a href="https://chat.whatsapp.com/KYHQdrxSVAtBjJBtVrEkSp" target="_blank" rel="noopener noreferrer" class="wa-btn">💻 Join AI Whisperers Coding</a> </div>`;
                     statusDiv.className = "status-success";
-statusDiv.style.display = "block";
+statusDiv..display = "block";
 form.reset();
 } else {
 throw new Error("Submission failed");
@@ -210,7 +236,7 @@ throw new Error("Submission failed");
 } catch (error) {
 statusDiv.textContent = "Oops! Something went wrong. Please try again.";
 statusDiv.className = "status-error";
-statusDiv.style.display = "block";
+statusDiv..display = "block";
 } finally {
 submitBtn.disabled = false;
 submitBtn.textContent = "Join the Waiting List";
@@ -370,7 +396,48 @@ function setLang(lang, btn) {
         metaItems[3].querySelector("span").textContent = metaLabels[lang][6];
         metaItems[3].querySelector("strong").textContent = metaLabels[lang][7];
     }
-}
+ const faqData = {
+        en: {
+            heading: "Frequently Asked Questions",
+            items: [
+                ["What is AI Whisperers Tunisia?", "The official Tunisian chapter of AI Whisperers, connecting local builders, professionals, and researchers with Stewart Alsop III’s global AI network."],
+                ["Do I need coding experience to join?", "No. Our community is open to complete beginners, business leaders, researchers, and experienced engineers learning practical AI workflows and vibe coding."],
+                ["Are events only in-person, or online too?", "Both! Alongside our physical meetups and build labs in Tunis, we host online sessions, live demos, and virtual talks so anyone across Tunisia can participate."],
+                ["Do you welcome students and university clubs?", "Yes, 100%. We actively welcome ambitious students and are open to co-hosting workshops, hackathons, and AI labs with university clubs across Tunisia."],
+                ["Are the meetups free and how do I join?", "Yes, our inaugural meetups and labs are free to attend. Fill out the waitlist form above to get instant access to our WhatsApp groups and event invites."]
+            ]
+        },
+        fr: {
+            heading: "Questions Fréquentes",
+            items: [
+                ["Qu'est-ce que AI Whisperers Tunisia ?", "Le chapitre officiel tunisien d'AI Whisperers, reliant les créateurs, professionnels et chercheurs locaux au réseau mondial IA de Stewart Alsop III."],
+                ["Faut-il savoir coder pour rejoindre ?", "Non. Notre communauté est ouverte aux débutants, dirigeants, chercheurs et ingénieurs souhaitant maîtriser les workflows IA pratiques et le vibe coding."],
+                ["Les événements sont-ils uniquement en présentiel ou aussi en ligne ?", "Les deux ! En plus de nos rencontres physiques à Tunis, nous organisons des sessions en ligne et des démos virtuelles accessibles partout en Tunisie."],
+                ["Accueillez-vous les étudiants et les clubs universitaires ?", "Oui, à 100 %. Nous accueillons chaleureusement les étudiants et sommes ouverts aux partenariats avec les clubs universitaires pour co-organiser des ateliers IA."],
+                ["Les événements sont-ils gratuits et comment rejoindre ?", "Oui, nos premiers meetups et labs sont gratuits. Remplissez le formulaire ci-dessus pour accéder immédiatement à nos groupes WhatsApp et invitations."]
+            ]
+        },
+        ar: {
+            heading: "الأسئلة الشائعة",
+            items: [
+                ["ما هو مجتمع AI Whisperers تونس؟", "الفرع التونسي الرسمي لمجتمع AI Whisperers، الذي يربط المطورين والمهنيين والباحثين المحليين بشبكة الذكاء الاصطناعي العالمية التي أسسها ستيوارت ألسوب الثالث."],
+                ["هل أحتاج إلى خبرة في البرمجة للانضمام؟", "لا. مجتمعنا مفتوح للمبتدئين وقادة الأعمال والباحثين والمهندسين لتعلم تطبيقات الذكاء الاصطناعي العملية والبرمجة التفاعلية."],
+                ["هل الفعاليات حضورية فقط أم عبر الإنترنت أيضاً؟", "كلاهما! إلى جانب لقاءاتنا ومختبراتنا الحضورية في تونس، ننظم جلسات وعروضاً مباشرة عبر الإنترنت ليتمكن الجميع في كافة الولايات من المشاركة."],
+                ["هل ترحبون بالطلاب والنوادي الجامعية؟", "نعم بالتأكيد. نرحب بالطلاب الطموحين ونفتح أبوابنا للشراكة مع النوادي الجامعية في تونس لتنظيم ورش عمل ومختبرات ذكاء اصطناعي مشتركة."],
+                ["هل اللقاءات مجانية وكيف يمكنني الانضمام؟", "نعم، لقاءاتنا ومختبراتنا الافتتاحية مجانية. املأ استمارة التسجيل أعلاه للحصول على رابط الانضمام الفوري لمجموعات واتساب ودعوات الفعاليات."]
+            ]
+        }
+    };
+    const faqHeading = document.getElementById("faq-heading");
+    const faqQs = document.querySelectorAll(".faq-q");
+    const faqAs = document.querySelectorAll(".faq-a");
+    if (faqHeading && faqData[lang]) {
+        faqHeading.textContent = faqData[lang].heading;
+        faqData[lang].items.forEach((pair, i) => {
+            if (faqQs[i]) faqQs[i].textContent = pair[0];
+            if (faqAs[i]) faqAs[i].textContent = pair[1];
+        });
+    }}
 </script>
 </body>
 </html>
