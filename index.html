@@ -88,6 +88,14 @@
 .faq-item summary::after { content: "+"; font-size: 20px; color: #3b82f6; font-weight: 400; transition: 0.2s; }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { padding: 0 22px 18px 22px; font-size: 14px; color: #94a3b8; line-height: 1.6; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 12px; }
+   .brief-section { max-width: 820px; margin: 0 auto 70px auto; background: rgba(15, 23, 42, 0.75); border: 1px solid #1e293b; border-left: 4px solid #3b82f6; border-radius: 20px; padding: 36px 32px; }
+html[dir="rtl"] .brief-section { border-left: 1px solid #1e293b; border-right: 4px solid #3b82f6; }
+.brief-section h2 { font-size: 24px; font-weight: 800; color: #ffffff; margin: 10px 0 14px 0; }
+.brief-lead { font-size: 15px; color: #cbd5e1; margin-bottom: 22px; line-height: 1.7; }
+.brief-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.brief-point { background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 18px; }
+.brief-point strong { display: block; font-size: 14px; color: #60a5fa; margin-bottom: 6px; }
+.brief-point span { font-size: 13px; color: #94a3b8; line-height: 1.55; display: block; }
     </style>
 </head>
 <body>
@@ -168,6 +176,25 @@
                 </div>
                 <a href="#join" class="card-cta">Join the waitlist below for updates ↓</a>
             </div>
+        </div>
+    </div>
+</section>
+        <section id="brief" class="brief-section">
+    <span class="badge" id="brief-badge">Ecosystem Brief · 2026</span>
+    <h2 id="brief-title">The State of Applied AI in Tunisia</h2>
+    <p class="brief-lead" id="brief-lead">Tunisia produces world-class engineers and domain experts, yet a gap remains between basic chat prompting and production AI systems. AI Whisperers Tunisia exists to close that gap—turning individual curiosity into deployable workflows across agritech, industry, finance, and research.</p>
+    <div class="brief-points">
+        <div class="brief-point">
+            <strong class="bp-t">01 · Beyond Chat</strong>
+            <span class="bp-d">Moving teams from one-off prompts to reliable AI agents, automated pipelines, and real software.</span>
+        </div>
+        <div class="brief-point">
+            <strong class="bp-t">02 · Cross-Domain Talent</strong>
+            <span class="bp-d">Pairing developers with agronomists, managers, and researchers who understand real local problems.</span>
+        </div>
+        <div class="brief-point">
+            <strong class="bp-t">03 · Global Standards</strong>
+            <span class="bp-d">Bringing Silicon Valley vibe-coding practices directly to Tunis so local builders compete globally.</span>
         </div>
     </div>
 </section>
@@ -422,7 +449,52 @@ function setLang(lang, btn) {
             if (faqQs[i]) faqQs[i].textContent = pair[0];
             if (faqAs[i]) faqAs[i].textContent = pair[1];
         });
-    }}
+    }
+const briefData = {
+        en: {
+            badge: "Ecosystem Brief · 2026",
+            title: "The State of Applied AI in Tunisia",
+            lead: "Tunisia produces world-class engineers and domain experts, yet a gap remains between basic chat prompting and production AI systems. AI Whisperers Tunisia exists to close that gap—turning individual curiosity into deployable workflows across agritech, industry, finance, and research.",
+            points: [
+                ["01 · Beyond Chat", "Moving teams from one-off prompts to reliable AI agents, automated pipelines, and real software."],
+                ["02 · Cross-Domain Talent", "Pairing developers with agronomists, managers, and researchers who understand real local problems."],
+                ["03 · Global Standards", "Bringing Silicon Valley vibe-coding practices directly to Tunis so local builders compete globally."]
+            ]
+        },
+        fr: {
+            badge: "Note d'analyse · 2026",
+            title: "État de l'IA appliquée en Tunisie",
+            lead: "La Tunisie forme d'excellents ingénieurs et experts métiers, mais un fossé persiste entre l'usage basique du chat et les systèmes IA en production. AI Whisperers Tunisia comble ce fossé en transformant la curiosité en workflows concrets pour l'agritech, l'industrie, la finance et la recherche.",
+            points: [
+                ["01 · Au-delà du Chat", "Passer de simples requêtes à des agents IA fiables, des flux automatisés et de vrais logiciels."],
+                ["02 · Synergie des Talents", "Réunir développeurs, agronomes, managers et chercheurs autour de problématiques locales concrètes."],
+                ["03 · Standards Mondiaux", "Intégrer les méthodes de vibe-coding de la Silicon Valley à Tunis pour rayonner à l'international."]
+            ]
+        },
+        ar: {
+            badge: "رؤية استراتيجية · 2026",
+            title: "واقع الذكاء الاصطناعي التطبيقي في تونس",
+            lead: "تزخر تونس بكفاءات هندسية وخبراء في مختلف القطاعات، لكن لا تزال هناك فجوة بين الاستخدام البسيط للمحادثة وبناء أنظمة ذكاء اصطناعي إنتاجية. يهدف مجتمع AI Whisperers تونس إلى سد هذه الفجوة وتحويل الشغف إلى حلول عملية في التكنولوجيا الزراعية والصناعة والمالية والبحث العلمي.",
+            points: [
+                ["01 · ما بعد المحادثة", "الانتقال من الأوامر الفردية إلى وكلاء ذكاء اصطناعي موثوقين وأنظمة عمل مؤتمتة وبرمجيات حقيقية."],
+                ["02 · تكامل الخبرات", "ربط المطورين بالمهندسين الزراعيين والمديرين والباحثين لحل تحديات محلية واقعية."],
+                ["03 · معايير عالمية", "نقل أحدث ممارسات البرمجة بالذكاء الاصطناعي من وادي السيليكون إلى تونس للمنافسة عالمياً."]
+            ]
+        }
+    };
+    const bBadge = document.getElementById("brief-badge");
+    if (bBadge && briefData[lang]) {
+        bBadge.textContent = briefData[lang].badge;
+        document.getElementById("brief-title").textContent = briefData[lang].title;
+        document.getElementById("brief-lead").textContent = briefData[lang].lead;
+        const bpTs = document.querySelectorAll(".bp-t");
+        const bpDs = document.querySelectorAll(".bp-d");
+        briefData[lang].points.forEach((p, i) => {
+            if (bpTs[i]) bpTs[i].textContent = p[0];
+            if (bpDs[i]) bpDs[i].textContent = p[1];
+        });
+    }
+}
 </script>
 </body>
 </html>
