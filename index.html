@@ -189,7 +189,7 @@ html[dir="rtl"] .brief-section { border-left: 1px solid #1e293b; border-right: 4
         <span class="badge" id="brief-badge" style="margin-bottom: 0;">Ecosystem Brief · 2026</span>
         <div class="region-tabs">
             <button type="button" class="region-btn active" id="tab-tn" onclick="setRegion('tn')">🇹🇳 Tunisia</button>
-            <button type="button" class="region-btn" id="tab-ma" onclick="setRegion('ma')">🌍 Maghreb</button>
+            <button type="button" class="region-btn" id="tab-ma" onclick="setRegion('ma')">🌊 Mediterranean</button>         
             <button type="button" class="region-btn" id="tab-af" onclick="setRegion('af')">🚀 Africa</button>
         </div>
     </div>
@@ -471,7 +471,7 @@ let currentRegion = "tn";
 
 const regionData = {
     en: {
-        tabs: ["🇹🇳 Tunisia", "🌍 Maghreb", "🚀 Africa"],
+        tabs: ["🇹🇳 Tunisia", "🌊 Mediterranean", "🚀 Africa"],
         tn: {
             badge: "Tunis Launchpad · 2026",
             title: "The State of Applied AI in Tunisia",
@@ -483,13 +483,13 @@ const regionData = {
             ]
         },
         ma: {
-            badge: "Regional Vision · Maghreb",
-            title: "Building a Unified Maghreb AI Bridge",
-            lead: "Across Tunisia, Morocco, and Algeria, thousands of francophone and arabophone builders share the same ambition. Starting from Tunis, our chapter acts as a regional catalyst—connecting Maghreb talent through shared online build labs, bilingual resources, and cross-border AI challenges.",
+            badge: "Regional Bridge · Mediterranean",
+            title: "Connecting the Mediterranean AI Ecosystem",
+            lead: "Positioned at the crossroads of North Africa and Southern Europe, Tunis is a natural hub for Mediterranean builders. Our chapter fosters cross-sea collaboration through shared online build labs, multilingual resources, and joint startup challenges.",
             points: [
-                ["01 · Shared Languages", "Leveraging French, Arabic, and English to unite builders from Tunis to Casablanca and Algiers."],
-                ["02 · Cross-Border Labs", "Hosting virtual vibe-coding sprints where Maghreb teams co-build open-source AI tools."],
-                ["03 · Regional Scale", "Creating a unified North African node plugged directly into Stewart Alsop III’s global network."]
+                ["01 · Cross-Sea Synergy", "Connecting Tunisian engineers and founders with peers across the Mediterranean basin."],
+                ["02 · Multilingual Labs", "Hosting virtual vibe-coding sprints in English, French, and Arabic for open collaboration."],
+                ["03 · Global Reach", "Building a dynamic Mediterranean node plugged directly into Stewart Alsop III’s global network."]
             ]
         },
         af: {
@@ -504,7 +504,7 @@ const regionData = {
         }
     },
     fr: {
-        tabs: ["🇹🇳 Tunisie", "🌍 Maghreb", "🚀 Afrique"],
+ tabs: ["🇹🇳 Tunisie", "🌊 Méditerranée", "🚀 Afrique"],
         tn: {
             badge: "Tremplin Tunis · 2026",
             title: "État de l'IA appliquée en Tunisie",
@@ -516,13 +516,13 @@ const regionData = {
             ]
         },
         ma: {
-            badge: "Vision Régionale · Maghreb",
-            title: "Construire un pont IA unifié au Maghreb",
-            lead: "De la Tunisie au Maroc en passant par l'Algérie, des milliers de créateurs francophones et arabophones partagent la même ambition. Depuis Tunis, notre chapitre agit comme un catalyseur régional via des labs en ligne communs et des défis transfrontaliers.",
+            badge: "Pont Régional · Méditerranée",
+            title: "Connecter l'écosystème IA méditerranéen",
+            lead: "Située au carrefour de l'Afrique du Nord et de l'Europe du Sud, Tunis est un hub naturel pour les créateurs méditerranéens. Notre chapitre favorise la collaboration à travers des labs en ligne communs et des défis tech ouverts.",
             points: [
-                ["01 · Langues Partagées", "Utiliser le français, l'arabe et l'anglais pour unir les talents de Tunis à Casablanca et Alger."],
-                ["02 · Labs Transfrontaliers", "Organiser des sprints de vibe-coding où des équipes maghrébines co-créent des outils IA."],
-                ["03 · Échelle Régionale", "Bâtir un pôle nord-africain connecté directement au réseau mondial de Stewart Alsop III."]
+                ["01 · Synergie Méditerranéenne", "Relier les ingénieurs et fondateurs tunisiens aux acteurs de tout le bassin méditerranéen."],
+                ["02 · Labs Multilingues", "Organiser des sprints de vibe-coding en français, anglais et arabe pour collaborer sans frontières."],
+                ["03 · Rayonnement Global", "Bâtir un pôle méditerranéen connecté directement au réseau mondial de Stewart Alsop III."]
             ]
         },
         af: {
@@ -537,7 +537,7 @@ const regionData = {
         }
     },
     ar: {
-        tabs: ["🇹🇳 تونس", "🌍 المغرب العربي", "🚀 أفريقيا"],
+        tabs: ["🇹🇳 تونس", "🌊 المتوسط", "🚀 أفريقيا"],
         tn: {
             badge: "نقطة الانطلاق · تونس 2026",
             title: "واقع الذكاء الاصطناعي التطبيقي في تونس",
@@ -548,14 +548,14 @@ const regionData = {
                 ["03 · معايير عالمية", "نقل أحدث ممارسات البرمجة بالذكاء الاصطناعي من وادي السيليكون إلى تونس للمنافسة عالمياً."]
             ]
         },
-        ma: {
-            badge: "رؤية إقليمية · المغرب العربي",
-            title: "بناء جسر موحد للذكاء الاصطناعي في المغرب العربي",
-            lead: "في تونس والمغرب والجزائر، يتشارك آلاف المطورين الناطقين بالعربية والفرنسية نفس الطموح. انطلاقاً من تونس، يعمل فرعنا كمحفز إقليمي لربط الكفاءات المغاربية عبر مختبرات بناء مشتركة وتحديات تقنية عابرة للحدود.",
+       ma: {
+            badge: "جسر إقليمي · المتوسط",
+            title: "ربط منظومة الذكاء الاصطناعي في حوض المتوسط",
+            lead: "بموقعها الاستراتيجي بين شمال أفريقيا وجنوب أوروبا، تعد تونس نقطة التقاء طبيعية للمطورين في حوض المتوسط. يعزز فرعنا التعاون المشترك عبر مختبرات البناء الافتراضية وتبادل الخبرات التقنية.",
             points: [
-                ["01 · لغات مشتركة", "توظيف العربية والفرنسية والإنجليزية لتوحيد المبدعين من تونس إلى الدار البيضاء والجزائر."],
-                ["02 · مختبرات عابرة للحدود", "تنظيم سباقات برمجة افتراضية لبناء أدوات ذكاء اصطناعي مفتوحة المصدر بشكل مشترك."],
-                ["03 · توسع إقليمي", "تأسيس قطب شمال أفريقي مرتبط مباشرة بشبكة ستيوارت ألسوب الثالث العالمية."]
+                ["01 · تعاون متوسطي", "ربط المهندسين والمؤسسين التونسيين بنظرائهم في مختلف دول حوض البحر المتوسط."],
+                ["02 · مختبرات متعددة اللغات", "تنظيم سباقات برمجة افتراضية بالعربية والفرنسية والإنجليزية لتعزيز الابتكار المشترك."],
+                ["03 · انتشار عالمي", "تأسيس قطب متوسطي نشط مرتبط مباشرة بشبكة ستيوارت ألسوب الثالث العالمية."]
             ]
         },
         af: {
