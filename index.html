@@ -101,6 +101,20 @@ html[dir="rtl"] .brief-section { border-left: 1px solid #1e293b; border-right: 4
 .region-btn { background: transparent; border: none; color: #94a3b8; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
 .region-btn.active { background: #2563eb; color: #ffffff; }
 .region-btn:hover:not(.active) { color: #ffffff; }
+.video-section { max-width: 920px; margin: 0 auto 70px auto; }
+.video-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.video-header h2 { font-size: 26px; font-weight: 800; color: #ffffff; margin-top: 8px; }
+.yt-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px; text-decoration: none; transition: 0.2s; }
+.yt-btn:hover { background: rgba(239, 68, 68, 0.25); color: #ffffff; transform: translateY(-1px); }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.video-card { background: rgba(15, 23, 42, 0.75); border: 1px solid #1e293b; border-radius: 20px; overflow: hidden; transition: 0.2s; }
+.video-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+.video-thumb { height: 155px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(16, 185, 129, 0.15) 100%); border-bottom: 1px solid #1e293b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; }
+.play-circle { width: 46px; height: 46px; border-radius: 50%; background: rgba(2, 6, 23, 0.8); border: 1px solid rgba(59, 130, 246, 0.5); display: flex; align-items: center; justify-content: center; font-size: 16px; color: #60a5fa; }
+.video-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #34d399; background: rgba(2, 6, 23, 0.75); padding: 4px 10px; border-radius: 999px; }
+.video-body { padding: 22px; }
+.video-body h3 { font-size: 17px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+.video-body p { font-size: 13px; color: #94a3b8; line-height: 1.55; }
     </style>
 </head>
 <body>
@@ -207,6 +221,37 @@ html[dir="rtl"] .brief-section { border-left: 1px solid #1e293b; border-right: 4
         <div class="brief-point">
             <strong class="bp-t">03 · Global Standards</strong>
             <span class="bp-d">Bringing Silicon Valley vibe-coding practices directly to Tunis so local builders compete globally.</span>
+        </div>
+    </div>
+</section>
+        <section id="videos" class="video-section">
+    <div class="video-header">
+        <div>
+            <span class="badge" id="vid-badge" style="margin-bottom: 0;">YouTube · Build Logs</span>
+            <h2 id="vid-heading">Live Build Demos & Walkthroughs</h2>
+        </div>
+        <a href="https://www.youtube.com/channel/UCcr4Z_X25Sa4OwF5hHxeXow" target="_blank" rel="noopener noreferrer" class="yt-btn" id="vid-yt-btn">▶ Subscribe on YouTube ↗</a>
+    </div>
+    <div class="video-grid">
+        <div class="video-card">
+            <div class="video-thumb">
+                <div class="play-circle">▶</div>
+                <span class="video-tag" id="v1-tag">Episode #01 · Recording Soon</span>
+            </div>
+            <div class="video-body">
+                <h3 id="v1-title">Vibe-Coding a Trilingual AI Hub from Scratch</h3>
+                <p id="v1-desc">A behind-the-scenes walkthrough of how we architected, translated, and deployed the AI Whisperers Tunisia platform with zero budget.</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-thumb">
+                <div class="play-circle">▶</div>
+                <span class="video-tag" id="v2-tag">Episode #02 · Coming Next</span>
+            </div>
+            <div class="video-body">
+                <h3 id="v2-title">Practical AI Workflows for Tunisian Builders</h3>
+                <p id="v2-desc">Step-by-step screen recordings showing real prompt orchestration, browser DevTools inspection, and automation tools in action.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -461,6 +506,53 @@ function setLang(lang, btn) {
             if (faqQs[i]) faqQs[i].textContent = pair[0];
             if (faqAs[i]) faqAs[i].textContent = pair[1];
         });
+    }
+      const videoData = {
+        en: {
+            badge: "YouTube · Build Logs",
+            heading: "Live Build Demos & Walkthroughs",
+            ytBtn: "▶ Subscribe on YouTube ↗",
+            v1Tag: "Episode #01 · Recording Soon",
+            v1Title: "Vibe-Coding a Trilingual AI Hub from Scratch",
+            v1Desc: "A behind-the-scenes walkthrough of how we architected, translated, and deployed the AI Whisperers Tunisia platform with zero budget.",
+            v2Tag: "Episode #02 · Coming Next",
+            v2Title: "Practical AI Workflows for Tunisian Builders",
+            v2Desc: "Step-by-step screen recordings showing real prompt orchestration, browser DevTools inspection, and automation tools in action."
+        },
+        fr: {
+            badge: "YouTube · Journaux de Build",
+            heading: "Démos Vidéo & Ateliers Pratiques",
+            ytBtn: "▶ S'abonner sur YouTube ↗",
+            v1Tag: "Épisode #01 · Enregistrement bientôt",
+            v1Title: "Créer un Hub IA Trilingue en Vibe-Coding",
+            v1Desc: "Dans les coulisses de la création, traduction et mise en ligne de la plateforme AI Whisperers Tunisia avec zéro budget.",
+            v2Tag: "Épisode #02 · À venir",
+            v2Title: "Workflows IA Pratiques pour Créateurs Tunisiens",
+            v2Desc: "Captures d'écran étape par étape montrant l'orchestration IA, l'inspection DevTools et l'automatisation en action."
+        },
+        ar: {
+            badge: "يوتيوب · سجلات البناء",
+            heading: "عروض مرئية وشروحات تطبيقية",
+            ytBtn: "▶ اشترك على يوتيوب ↗",
+            v1Tag: "الحلقة 01 · قريباً",
+            v1Title: "بناء منصة ذكاء اصطناعي ثلاثية اللغات من الصفر",
+            v1Desc: "جولة عملية خلف الكواليس حول كيفية تصميم وترجمة ونشر منصة AI Whisperers تونس بدون أي تكلفة.",
+            v2Tag: "الحلقة 02 · قيد التحضير",
+            v2Title: "تطبيقات ذكاء اصطناعي عملية للمطورين في تونس",
+            v2Desc: "شروحات مصورة خطوة بخطوة حول تنسيق الأوامر وأدوات المتصفح والأتمتة الذكية."
+        }
+    };
+    const vBadge = document.getElementById("vid-badge");
+    if (vBadge && videoData[lang]) {
+        vBadge.textContent = videoData[lang].badge;
+        document.getElementById("vid-heading").textContent = videoData[lang].heading;
+        document.getElementById("vid-yt-btn").textContent = videoData[lang].ytBtn;
+        document.getElementById("v1-tag").textContent = videoData[lang].v1Tag;
+        document.getElementById("v1-title").textContent = videoData[lang].v1Title;
+        document.getElementById("v1-desc").textContent = videoData[lang].v1Desc;
+        document.getElementById("v2-tag").textContent = videoData[lang].v2Tag;
+        document.getElementById("v2-title").textContent = videoData[lang].v2Title;
+        document.getElementById("v2-desc").textContent = videoData[lang].v2Desc;
     }
 currentLang = lang;
     renderBrief();
